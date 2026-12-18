@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "cap:sync": "npm run build:android && cap sync android",
-    "android": "npm run cap:sync && cap open android"
+    "android": "npm run cap:sync && cap open android",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor \"#0b0b0a\" --splashBackgroundColor \"#0b0b0a\""
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
@@ -29,6 +30,7 @@
     "preact": "^11.3.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.2.0",
     "@eslint/js": "^10.0.1",
     "@preact/preset-vite": "^2.10.6",
