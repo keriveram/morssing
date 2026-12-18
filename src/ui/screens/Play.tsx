@@ -7,12 +7,16 @@ import { recordAttempt, recordLevel } from '../../core/progress';
 import { computeStars } from '../../core/scoring';
 import { TopBar } from '../components/TopBar';
 import { Recognize } from '../exercises/Recognize';
+import { Transmit } from '../exercises/Transmit';
+import { PathExercise } from '../exercises/PathExercise';
 import type { ExerciseProps } from '../exercises/types';
 import { alphabet, boardStates, levels, navigate, progress } from '../state';
 import { tick } from '../../io/haptics';
 
 const COMPONENTS: Partial<Record<ExerciseKind, ComponentType<ExerciseProps>>> = {
   recognize: Recognize,
+  transmit: Transmit,
+  path: PathExercise,
 };
 
 export const ENABLED_KINDS = Object.keys(COMPONENTS) as ExerciseKind[];
