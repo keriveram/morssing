@@ -24,11 +24,22 @@ describe('app smoke test', () => {
     expect(root.textContent).toContain('Nivel 1');
   });
 
-  it('opens a lesson and a recognize exercise', async () => {
+  it('opens a lesson and its first exercise', async () => {
     const root = await mount();
     await act(() => navigate({ name: 'lesson', level: 1 }));
     expect(root.textContent).toContain('Letras nuevas');
     await act(() => navigate({ name: 'play', level: 1 }));
-    expect(root.querySelectorAll('.option').length).toBeGreaterThanOrEqual(2);
+    const exercise = root.querySelector('.option, .key, svg.board.interactive');
+    expect(exercise).not.toBeNull();
+  });
+});
+
+describe('phase 2 screens', () => {
+  it('shows the settings and calibration screens', async () => {
+    const root = await mount();
+    await act(() => navigate({ name: 'settings' }));
+    expect(root.querySelectorAll('input[type="range"]').length).toBeGreaterThanOrEqual(5);
+    await act(() => navigate({ name: 'calibrate' }));
+    expect(root.querySelector('.key')).not.toBeNull();
   });
 });

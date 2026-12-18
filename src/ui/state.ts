@@ -17,6 +17,7 @@ export type Route =
   | { name: 'boss'; level: number }
   | { name: 'results'; level: number; result: LevelResult }
   | { name: 'settings' }
+  | { name: 'calibrate' }
   | { name: 'practice' }
   | { name: 'badges' };
 
