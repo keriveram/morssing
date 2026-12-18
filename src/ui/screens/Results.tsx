@@ -55,6 +55,11 @@ export function Results({ levelNumber, result }: { levelNumber: number; result: 
           Se encendió en la placa: {result.newlyLit.join(', ')}
         </p>
       )}
+      {result.newBadges.includes('Placa encendida') && (
+        <p class="center" role="status">
+          <strong>Encendiste la placa completa.</strong> Dominas las 26 letras.
+        </p>
+      )}
       {result.newBadges.length > 0 && (
         <p class="center" role="status">
           Insignia nueva: {result.newBadges.join(', ')}

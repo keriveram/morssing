@@ -43,3 +43,13 @@ describe('phase 2 screens', () => {
     expect(root.querySelector('.key')).not.toBeNull();
   });
 });
+
+describe('phase 3 screens', () => {
+  it('shows a boss intro and the badges screen', async () => {
+    const root = await mount();
+    await act(() => navigate({ name: 'boss', level: 5 }));
+    expect(root.textContent).toContain('Transmite la frase');
+    await act(() => navigate({ name: 'badges' }));
+    expect(root.querySelectorAll('.badge').length).toBeGreaterThan(5);
+  });
+});
