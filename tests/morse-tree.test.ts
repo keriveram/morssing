@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LETTERS, MORSE_CODE } from '../src/alphabets/morse/code';
 import { MORSE_TREE, childrenOf, pathTo } from '../src/alphabets/morse/tree';
 
-const at = (letter: keyof typeof MORSE_CODE) => {
+const at = (letter: keyof typeof MORSE_CODE): [number, number] => {
   const n = MORSE_TREE.nodes[letter];
   return [n.col, n.row];
 };
