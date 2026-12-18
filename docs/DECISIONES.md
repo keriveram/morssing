@@ -52,3 +52,34 @@ Cada entrada dice qué se decidió y por qué.
 - **Node 24.** El CLI de Capacitor 9 exige Node 24, así que todo el proyecto usa Node 24 (`.nvmrc`).
 - **Keystore.** No se generó en esta sesión: una llave de firma con su contraseña no se manda por
   mensajes ni correo. `docs/FIRMA.md` explica cómo crearla.
+
+## Jefes, rachas e insignias
+
+- **Frase del jefe.** Se elige una frase cuyas letras ya están aprendidas y que no pase de un
+  máximo de letras que crece con cada jefe (6, 9, 12… hasta 16). Si ninguna frase sirve, se arma
+  con palabras de la lista; si tampoco, con grupos de letras conocidas.
+- **Velocidad objetivo del jefe.** 5 WPM en el primero y 2 más en cada jefe siguiente, hasta 20.
+- **Tiempo límite.** La duración de la frase a la velocidad objetivo, por 2,5, más 4 s de margen.
+  Para 3 estrellas hay que terminar en el 70 % del límite.
+- **Errores en el jefe.** Una letra mal enviada no termina el nivel: se repite. Tras dos fallos
+  seguidos en la misma letra se muestra su patrón como pista. Cuenta para la precisión.
+- **Racha.** Un día cuenta si se pasa al menos un nivel (1 estrella o más), según la fecha local
+  del teléfono. Saltarse un día la reinicia.
+- **Insignias (12):** primer contacto, señal limpia (nivel con 3 estrellas), perfeccionista,
+  primer jefe, operador de radio, telegrafista, rachas de 3, 7 y 30 días, media placa, placa grabada y
+  placa encendida (el premio final, con las 26 letras dominadas).
+
+## Fase 4
+
+- **Práctica libre.** Tres modos: texto → Morse, Morse → texto (con botones para punto, raya,
+  fin de letra y fin de palabra) y manipulador libre, que separa palabras tras una pausa de unas 7
+  unidades.
+- **Ícono y splash.** Dibujados en SVG (`assets/*.svg`): la placa con su agujero de llavero y la
+  letra A (punto, pista, raya). Los PNG y los recursos de Android se generan con
+  `@capacitor/assets` (`npm run assets`). El mismo SVG es el favicon de la demo web.
+- **Accesibilidad.** Al cambiar de pantalla el foco pasa al título, para que los lectores de
+  pantalla lo anuncien. Los nodos de la placa se pueden elegir con teclado, el manipulador
+  responde a la barra espaciadora y las animaciones se apagan con `prefers-reduced-motion`.
+- **Capturas.** En este entorno no se pudo abrir un navegador, así que no hay capturas de la app
+  ni GIF. El README muestra la placa renderizada desde el mismo componente SVG de la app
+  (`docs/img/`). Queda pendiente agregar capturas reales del teléfono.
