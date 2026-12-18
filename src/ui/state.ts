@@ -1,7 +1,16 @@
 import { computed, effect, signal } from '@preact/signals';
 import { morseAlphabet, type Letter, LETTERS } from '../alphabets/morse';
 import { buildLevels, type LevelDef } from '../core/levels';
-import { emptyProgress, glyphState, type GlyphState, type Progress } from '../core/progress';
+import {
+  emptyProgress,
+  glyphState,
+  recordLevel,
+  type GlyphState,
+  type Progress,
+} from '../core/progress';
+import { BADGES, awardBadges, newBadges } from '../core/badges';
+import { computeStars, type Attempt } from '../core/scoring';
+import { registerActivity } from '../core/streak';
 import { audio } from '../io/audio';
 import { cancelVibration, vibratePattern } from '../io/haptics';
 import { load, save } from '../io/storage';
@@ -91,4 +100,35 @@ export async function initState(): Promise<void> {
 
 export function resetProgress(): void {
   progress.value = emptyProgress();
+}
+
+/**
+ * Saves a finished level (stars, streak, badges) and opens the results screen.
+ * `before` is the board state captured when the level started, to show what lit up.
+ */
+export function completeLevel(
+  levelNumber: number,
+  attempt: Attempt,
+  before: Partial<Record<Letter, GlyphState>>,
+  { failed = false }: { failed?: boolean } = {},
+): void {
+  const stars = failed ? 0 : computeStars(attempt);
+  const now = new Date();
+  let p = recordLevel(progress.value, levelNumber, stars, attempt.elapsedMs);
+  if (stars > 0) p = { ...p, streak: registerActivity(p.streak, now) };
+  const earned = newBadges({ progress: p, levels: levels.value, glyphIds: LETTERS });
+  p = awardBadges(p, earned, now);
+  progress.value = p;
+  const after = boardStates.value;
+  const newlyLit = LETTERS.filter((l) => after[l] !== before[l]);
+  navigate({
+    name: 'results',
+    level: levelNumber,
+    result: {
+      ...attempt,
+      stars,
+      newlyLit,
+      newBadges: earned.map((id) => BADGES.find((b) => b.id === id)!.name),
+    },
+  });
 }

@@ -1,16 +1,14 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import type { ComponentType } from 'preact';
-import { LETTERS, type Letter } from '../../alphabets/morse';
 import { buildExercises, targetMsFor, type ExerciseKind } from '../../core/exercises';
 import { createRng } from '../../core/random';
-import { recordAttempt, recordLevel } from '../../core/progress';
-import { computeStars } from '../../core/scoring';
+import { recordAttempt } from '../../core/progress';
 import { TopBar } from '../components/TopBar';
 import { Recognize } from '../exercises/Recognize';
 import { Transmit } from '../exercises/Transmit';
 import { PathExercise } from '../exercises/PathExercise';
 import type { ExerciseProps } from '../exercises/types';
-import { alphabet, boardStates, levels, navigate, progress } from '../state';
+import { alphabet, boardStates, completeLevel, levels, progress } from '../state';
 import { tick } from '../../io/haptics';
 
 const COMPONENTS: Partial<Record<ExerciseKind, ComponentType<ExerciseProps>>> = {
@@ -29,7 +27,6 @@ export function Play({ levelNumber }: { levelNumber: number }) {
     () =>
       buildExercises(level, createRng(Date.now()), {
         kinds: ENABLED_KINDS,
-        count: level.kind === 'boss' ? 12 : 8,
       }),
     [level],
   );
@@ -45,21 +42,16 @@ export function Play({ levelNumber }: { levelNumber: number }) {
 
   const finish = () => {
     const targetMs = exercises.reduce((sum, e) => sum + targetMsFor(e, alphabet), 0);
-    const result = {
-      correct: correct.current,
-      total: exercises.length,
-      elapsedMs: Math.round(elapsed.current),
-      targetMs,
-    };
-    const stars = computeStars(result);
-    progress.value = recordLevel(progress.value, level.number, stars, result.elapsedMs);
-    const after = boardStates.value;
-    const newlyLit = LETTERS.filter((l: Letter) => after[l] !== before.current[l]);
-    navigate({
-      name: 'results',
-      level: level.number,
-      result: { ...result, stars, newlyLit, newBadges: [] },
-    });
+    completeLevel(
+      level.number,
+      {
+        correct: correct.current,
+        total: exercises.length,
+        elapsedMs: Math.round(elapsed.current),
+        targetMs,
+      },
+      before.current,
+    );
   };
 
   const onAnswer = (ok: boolean) => {

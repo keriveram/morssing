@@ -4,6 +4,8 @@ import { Play } from './screens/Play';
 import { Results } from './screens/Results';
 import { Settings } from './screens/Settings';
 import { Calibrate } from './screens/Calibrate';
+import { Boss } from './screens/Boss';
+import { Badges } from './screens/Badges';
 import { ready, route, toast } from './state';
 
 export function App() {
@@ -13,11 +15,13 @@ export function App() {
     <>
       {r.name === 'home' && <Home />}
       {r.name === 'lesson' && <Lesson levelNumber={r.level} />}
-      {(r.name === 'play' || r.name === 'boss') && <Play key={r.level} levelNumber={r.level} />}
+      {r.name === 'play' && <Play key={r.level} levelNumber={r.level} />}
+      {r.name === 'boss' && <Boss key={r.level} levelNumber={r.level} />}
       {r.name === 'results' && <Results levelNumber={r.level} result={r.result} />}
       {r.name === 'settings' && <Settings />}
       {r.name === 'calibrate' && <Calibrate />}
-      {(r.name === 'practice' || r.name === 'badges') && <Home />}
+      {r.name === 'badges' && <Badges />}
+      {r.name === 'practice' && <Home />}
       {toast.value && (
         <div class="toast" role="status">
           {toast.value}
