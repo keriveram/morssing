@@ -6,6 +6,7 @@ import { Settings } from './screens/Settings';
 import { Calibrate } from './screens/Calibrate';
 import { Boss } from './screens/Boss';
 import { Badges } from './screens/Badges';
+import { Practice } from './screens/Practice';
 import { ready, route, toast } from './state';
 
 export function App() {
@@ -21,7 +22,7 @@ export function App() {
       {r.name === 'settings' && <Settings />}
       {r.name === 'calibrate' && <Calibrate />}
       {r.name === 'badges' && <Badges />}
-      {r.name === 'practice' && <Home />}
+      {r.name === 'practice' && <Practice />}
       {toast.value && (
         <div class="toast" role="status">
           {toast.value}

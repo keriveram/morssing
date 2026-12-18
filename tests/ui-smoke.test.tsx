@@ -53,3 +53,11 @@ describe('phase 3 screens', () => {
     expect(root.querySelectorAll('.badge').length).toBeGreaterThan(5);
   });
 });
+
+describe('phase 4 screens', () => {
+  it('translates text in free practice', async () => {
+    const root = await mount();
+    await act(() => navigate({ name: 'practice' }));
+    expect(root.textContent).toContain('.... --- .-.. .- / -- ..- -. -.. ---');
+  });
+});
