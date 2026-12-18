@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Morssing</string>
+    <string name="title_activity_main">Morssing</string>
+    <string name="package_name">io.github.keriveram.morssing</string>
+    <string name="custom_url_scheme">io.github.keriveram.morssing</string>
+</resources>
