@@ -1,5 +1,6 @@
 import type { LevelDef } from './levels';
 import { levelIntroducing } from './levels';
+import { emptyStreak, type Streak } from './streak';
 
 export interface LevelRecord {
   stars: number;
@@ -18,6 +19,9 @@ export interface Progress {
   version: 1;
   levels: Record<number, LevelRecord>;
   glyphs: Record<string, GlyphStats>;
+  streak: Streak;
+  /** Earned badge ids with the date they were earned (YYYY-MM-DD). */
+  badges: Record<string, string>;
 }
 
 export const RECENT_WINDOW = 8;
@@ -25,7 +29,7 @@ export const RECENT_WINDOW = 8;
 export const MASTERY_CORRECT = 7;
 
 export function emptyProgress(): Progress {
-  return { version: 1, levels: {}, glyphs: {} };
+  return { version: 1, levels: {}, glyphs: {}, streak: emptyStreak(), badges: {} };
 }
 
 /** Level 1 is always open; any other level opens once the previous one has a star. */
